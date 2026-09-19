@@ -1,10 +1,8 @@
-# APIVerve Currency &amp; Finance Action
+# APIVerve Currency & Finance Action
 
 > Get exchange rates, crypto prices, and financial data
 
-> **Beta Release** - This action is in beta. We'd love your feedback! [Open an issue](https://github.com/apiverve/action-currency-finance/issues) if you encounter any problems.
-
-[![GitHub Marketplace](https://img.shields.io/badge/Marketplace-Currency &amp; Finance-blue?logo=github)](https://github.com/marketplace/actions/apiverve-currency-finance)
+[![GitHub Marketplace](https://img.shields.io/badge/Marketplace-Currency_%26_Finance-blue?logo=github)](https://github.com/apiverve/action-currency-finance)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 **[Browse All APIs](https://apiverve.com/marketplace?utm_source=github&utm_medium=action&utm_campaign=currency-finance)** | **[Get Free API Key](https://dashboard.apiverve.com/signup?utm_source=github&utm_medium=action&utm_campaign=currency-finance)** | **[Documentation](https://docs.apiverve.com?utm_source=github&utm_medium=action&utm_campaign=currency-finance)**
@@ -13,7 +11,7 @@
 
 ## What does this action do?
 
-This action provides access to APIVerve's Currency &amp; Finance APIs directly in your GitHub workflows:
+This action provides access to APIVerve's Currency & Finance APIs directly in your GitHub workflows:
 
 - Get current exchange rates
 - Convert between currencies
@@ -24,24 +22,24 @@ This action provides access to APIVerve's Currency &amp; Finance APIs directly i
 
 | API | Description |
 |-----|-------------|
-| `exchangerate` | Exchange Rate is a simple tool for getting the current exchange rate between two currencies. It returns the current exchange rate. |
-| `currencyconverter` | Currency Converter is a simple tool for converting currency rates. It returns the converted currency rate based on the amount and currency provided. |
-| `bitcoinprice` | bitcoinprice API |
-| `ethereumprice` | ethereumprice API |
-| `goldprice` | Gold Price is a simple tool for getting the current price of gold. It returns the current price of gold in any currency and in various units. |
-| `silverprice` | Silver Price is a simple tool for getting the current price of silver. It returns the current price of silver in any currency and in various units. |
+| `exchangerate` | Exchange Rate looks up the conversion rate between two currency codes. It returns the current exchange rate and last-updated timestamp across 170+ supported currencies; paid plans add the inverse rate. |
+| `currencyconverter` | Currency Converter calculates foreign exchange conversions across 170+ currencies using real-time rates. Pass an amount with source and target currency codes to receive the converted total, exchange rate, and 24-hour trend direction. |
+| `bitcoin` | Bitcoin Price fetches the current Bitcoin price, recent movement direction, and update timestamps in USD. Paid plans can quote across 172 currencies and add 24-hour volume, market cap, and hourly history. |
+| `ethereum` | Ethereum Price tracks the spot price and movement direction of Ethereum in US dollars. Paid plans add conversion into 172 currencies, 24-hour trading volume, market capitalization, and hourly price snapshots. |
+| `goldprice` | Gold Price fetches real-time spot gold prices per troy ounce, gram, and kilogram. Each response includes the price update timestamp, 24-hour price change, and market direction, while paid plans add custom currencies and hourly history. |
+| `silverprice` | Silver Price quotes spot silver prices per troy ounce, gram, and kilogram in US dollars, including 24-hour price change and trend direction. Paid plans can request quotes across 172 currencies, 24-hour high and low ranges, and hourly price snapshots. |
 
 ---
 
 ## Quick Start
 
 ```yaml
-- name: Currency &amp; Finance
+- name: Currency & Finance
   uses: apiverve/action-currency-finance@v1
   with:
     api_key: ${{ secrets.APIVERVE_KEY }}
     api: exchangerate
-    params: '{&quot;base&quot;: &quot;USD&quot;, &quot;target&quot;: &quot;EUR&quot;}'
+    params: '{"currency1": "USD", "currency2": "EUR"}'
 ```
 
 ---
@@ -62,7 +60,7 @@ Go to your repository **Settings** → **Secrets and variables** → **Actions**
 ### 3. Use in Workflow
 
 ```yaml
-- name: Currency &amp; Finance
+- name: Currency & Finance
   uses: apiverve/action-currency-finance@v1
   with:
     api_key: ${{ secrets.APIVERVE_KEY }}
@@ -77,12 +75,11 @@ Go to your repository **Settings** → **Secrets and variables** → **Actions**
 | Input | Description | Required | Default |
 |-------|-------------|----------|---------|
 | `api_key` | Your APIVerve API key (or set `APIVERVE_API_KEY` env var) | Yes* | - |
-| `api` | API to use: `exchangerate`, `currencyconverter`, `bitcoinprice`, `ethereumprice`, `goldprice`, `silverprice` | No | `exchangerate` |
+| `api` | API to use: `exchangerate`, `currencyconverter`, `bitcoin`, `ethereum`, `goldprice`, `silverprice` | No | `exchangerate` |
 | `params` | JSON parameters for the API | No | `{}` |
 | `output_file` | Path to save binary output (images, PDFs) | No | - |
 | `format` | Response format: `json`, `yaml`, or `xml` | No | `json` |
 | `fail_on_error` | Fail workflow if API returns error | No | `true` |
-
 *\*API key is required but can be provided via input OR `APIVERVE_API_KEY` / `APIVERVE_KEY` environment variable.*
 
 ## Outputs
@@ -93,7 +90,6 @@ Go to your repository **Settings** → **Secrets and variables** → **Actions**
 | `data` | The `data` field from response as JSON |
 | `status` | API status (`ok` or `error`) |
 | `file` | Path to downloaded file (if `output_file` was used) |
-
 ---
 
 ## Examples
@@ -109,7 +105,7 @@ Get current exchange rates
   with:
     api_key: ${{ secrets.APIVERVE_KEY }}
     api: exchangerate
-    params: '{&quot;base&quot;: &quot;USD&quot;, &quot;target&quot;: &quot;EUR&quot;}'
+    params: '{"currency1": "USD", "currency2": "EUR"}'
 
 - name: Use result
   run: echo "Result: ${{ steps.currency-finance-0.outputs.data }}"
@@ -125,8 +121,8 @@ Get current Bitcoin price
   uses: apiverve/action-currency-finance@v1
   with:
     api_key: ${{ secrets.APIVERVE_KEY }}
-    api: bitcoinprice
-    params: '{}'
+    api: bitcoin
+    params: '{"currency": "USD"}'
 
 - name: Use result
   run: echo "Result: ${{ steps.currency-finance-1.outputs.data }}"
@@ -138,7 +134,7 @@ Get current Bitcoin price
 ## Full Workflow Example
 
 ```yaml
-name: Currency &amp; Finance Workflow
+name: Currency & Finance Workflow
 
 on:
   push:
@@ -151,13 +147,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Run Currency &amp; Finance
+      - name: Run Currency & Finance
         id: result
         uses: apiverve/action-currency-finance@v1
         with:
           api_key: ${{ secrets.APIVERVE_KEY }}
           api: exchangerate
-          params: '{&quot;base&quot;: &quot;USD&quot;, &quot;target&quot;: &quot;EUR&quot;}'
+          params: '{"currency1": "USD", "currency2": "EUR"}'
 
       - name: Show result
         run: |

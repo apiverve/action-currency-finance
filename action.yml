@@ -1,4 +1,4 @@
-name: 'APIVerve Currency &amp; Finance'
+name: 'APIVerve Currency & Finance'
 description: 'Get exchange rates, crypto prices, and financial data'
 author: 'APIVerve'
 branding:
@@ -10,7 +10,7 @@ inputs:
     description: 'Your APIVerve API key. Can also be set via APIVERVE_API_KEY env var.'
     required: false
   api:
-    description: 'The API to use. Options: exchangerate, currencyconverter, bitcoinprice, ethereumprice, goldprice, silverprice'
+    description: 'The API to use. Options: exchangerate, currencyconverter, bitcoin, ethereum, goldprice, silverprice'
     required: false
     default: 'exchangerate'
   params:
@@ -40,5 +40,5 @@ outputs:
     description: 'Path to the downloaded file (if output_file was specified)'
 
 runs:
-  using: 'node20'
+  using: 'node24'
   main: 'dist/index.js'

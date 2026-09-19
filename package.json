@@ -1,6 +1,6 @@
 {
   "name": "@apiverve/action-currency-finance",
-  "version": "0.1.0-beta",
+  "version": "1.0.0",
   "description": "Get exchange rates, crypto prices, and financial data",
   "main": "dist/index.js",
   "scripts": {
